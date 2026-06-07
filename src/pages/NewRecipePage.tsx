@@ -13,6 +13,19 @@ export default function NewRecipePage() {
     steps: ['']
   });
 
+  // 图片文件转Base64
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const base64 = event.target?.result as string;
+      setFormData({ ...formData, image: base64 });
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedData = {
@@ -100,22 +113,47 @@ export default function NewRecipePage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              图片 URL
+              配方图片
             </label>
-            <input
-              type="url"
-              required
-              value={formData.image}
-              onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-              className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50"
-              placeholder="https://example.com/image.jpg"
-            />
-            {formData.image && (
-              <img
-                src={formData.image}
-                alt="预览"
-                className="mt-4 w-full h-48 object-cover rounded-xl"
+            <div className="space-y-4">
+              {/* 上传按钮 */}
+              <label className="flex items-center justify-center gap-2 w-full px-4 py-6 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-primary hover:bg-gray-50 transition-colors">
+                <Plus className="h-5 w-5 text-gray-500" />
+                <span className="text-gray-600">点击选择图片 / 拖拽到这里</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+              </label>
+
+              {/* 或手动输入 URL */}
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <div className="flex-1 h-px bg-gray-200" />
+                或者输入图片 URL
+                <div className="flex-1 h-px bg-gray-200" />
+              </div>
+
+              <input
+                type="url"
+                value={formData.image.startsWith('data:image') ? '' : formData.image}
+                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="https://example.com/image.jpg"
               />
+            </div>
+
+            {/* 图片预览 */}
+            {formData.image && (
+              <div className="mt-4 relative group">
+                <img
+                  src={formData.image}
+                  alt="预览"
+                  className="w-full h-48 object-cover rounded-xl"
+                />
+              </div>
             )}
           </div>
 

@@ -4,7 +4,7 @@ import { Material, Recipe } from './types';
 import { hasSyncConfig, syncToCloud } from './utils/supabaseSync';
 
 // 自动同步到云端（防抖）
-let syncTimeout: NodeJS.Timeout | null = null;
+let syncTimeout: ReturnType<typeof setTimeout> | null = null;
 const autoSyncToCloud = () => {
   if (!hasSyncConfig()) return;
   

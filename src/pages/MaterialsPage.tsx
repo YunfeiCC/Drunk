@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useDrunkerStore } from '../store';
-import { CATEGORIES } from '../types';
+import { CATEGORIES, Category } from '../types';
 import { Plus, Edit2, Trash2, Search, FlaskConical, Wine, X } from 'lucide-react';
 
 export default function MaterialsPage() {
   const { materials, cabinet, addMaterial, updateMaterial, deleteMaterial, toggleInCabinet } = useDrunkerStore();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string | 'all'>('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; category: string } | null>(null);
-  const [formData, setFormData] = useState({ name: '', category: CATEGORIES[0] });
+  const [editingMaterial, setEditingMaterial] = useState<{ id: string; name: string; category: Category } | null>(null);
+  const [formData, setFormData] = useState({ name: '', category: CATEGORIES[0] as Category });
 
   const filteredMaterials = materials.filter(material => {
     const matchesSearch = material.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -233,7 +233,7 @@ export default function MaterialsPage() {
                   </label>
                   <select
                     value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value as Category })}
                     className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50"
                   >
                     {CATEGORIES.map((category) => (

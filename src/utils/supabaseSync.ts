@@ -20,7 +20,7 @@ export const getSupabaseConfig = () => ({
 })
 
 // 检查是否配置了同步
-export const hasSyncConfig = () => supabaseUrl && supabaseKey
+export const hasSyncConfig = (): boolean => !!supabaseUrl && !!supabaseKey
 
 // 同步数据到云端
 export const syncToCloud = async () => {
@@ -89,7 +89,7 @@ export const syncFromCloud = async () => {
 }
 
 // 初始化自动同步（定时同步）
-let syncInterval: NodeJS.Timeout | null = null
+let syncInterval: ReturnType<typeof setInterval> | null = null
 
 export const startAutoSync = () => {
   if (syncInterval) return
